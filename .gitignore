@@ -1,0 +1,9 @@
+node_modules/
+www/
+dist/
+.angular/
+.npm-cache/
+*.log
+.env
+.env.*
+!.env.example

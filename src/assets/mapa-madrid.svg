@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Mapa ilustrativo de la base simulada en Madrid</title>
+  <desc id="descripcion">Plano esquemático ficticio con calles, zonas verdes y un marcador de LogiTrack Express. No representa una dirección real.</desc>
+  <rect width="800" height="520" fill="#e9f0f5"/>
+
+  <g fill="#d8e3ea">
+    <rect x="24" y="32" width="150" height="92" rx="10"/>
+    <rect x="202" y="31" width="137" height="90" rx="10"/>
+    <rect x="367" y="31" width="150" height="91" rx="10"/>
+    <rect x="547" y="31" width="224" height="91" rx="10"/>
+    <rect x="25" y="152" width="149" height="115" rx="10"/>
+    <rect x="202" y="151" width="137" height="115" rx="10"/>
+    <rect x="547" y="151" width="225" height="115" rx="10"/>
+    <rect x="25" y="296" width="149" height="94" rx="10"/>
+    <rect x="202" y="296" width="137" height="94" rx="10"/>
+    <rect x="367" y="296" width="151" height="94" rx="10"/>
+    <rect x="547" y="296" width="225" height="94" rx="10"/>
+    <rect x="25" y="420" width="314" height="74" rx="10"/>
+    <rect x="367" y="420" width="405" height="74" rx="10"/>
+  </g>
+
+  <g fill="#d0e2d4">
+    <rect x="372" y="154" width="144" height="109" rx="18"/>
+    <rect x="70" y="432" width="110" height="50" rx="20"/>
+    <rect x="600" y="427" width="120" height="54" rx="20"/>
+  </g>
+
+  <g fill="none" stroke="#ffffff" stroke-linecap="round">
+    <path d="M0 136H800 M0 282H800 M0 405H800" stroke-width="22"/>
+    <path d="M188 0V520 M353 0V520 M532 0V520" stroke-width="24"/>
+    <path d="M-30 500L800 70" stroke-width="18"/>
+  </g>
+  <g fill="none" stroke="#b7c9d6" stroke-width="2" stroke-dasharray="8 9">
+    <path d="M0 136H800 M0 282H800 M0 405H800"/>
+    <path d="M188 0V520 M353 0V520 M532 0V520"/>
+  </g>
+
+  <circle cx="444" cy="228" r="48" fill="#2c638b" opacity=".16"/>
+  <path d="M444 174c-25 0-45 20-45 45 0 34 45 75 45 75s45-41 45-75c0-25-20-45-45-45z" fill="#123a5b"/>
+  <circle cx="444" cy="218" r="18" fill="#ffffff"/>
+  <circle cx="444" cy="218" r="8" fill="#4a82ab"/>
+
+  <rect x="475" y="304" width="240" height="56" rx="10" fill="#ffffff" stroke="#b7cbd9"/>
+  <text x="493" y="327" fill="#123a5b" font-family="Arial, sans-serif" font-size="15" font-weight="700">LOGITRACK EXPRESS</text>
+  <text x="493" y="347" fill="#4b6074" font-family="Arial, sans-serif" font-size="12">Base ficticia · Madrid</text>
+  <text x="32" y="62" fill="#365c7b" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="2">MADRID</text>
+</svg>

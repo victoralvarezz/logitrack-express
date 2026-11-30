@@ -1,0 +1,161 @@
+<ion-header>
+  <ion-toolbar class="cabecera-marca">
+    <ion-title>
+      <img class="marca-simbolo" src="assets/logo-logitrack.svg" alt="" />
+      <span class="marca-nombre">LogiTrack <strong>Express</strong></span>
+    </ion-title>
+    <span slot="end" class="cabecera-area">OPERACIONES DE ALMACÉN</span>
+  </ion-toolbar>
+
+  <ion-toolbar class="cabecera-filtros">
+    <div class="barra-filtros">
+      <div class="campo-busqueda">
+        <span class="titulo-filtro">CÓDIGO DE SEGUIMIENTO</span>
+        <ion-searchbar aria-label="Buscar por código de seguimiento"
+          placeholder="Buscar LTK-XXXX-ES" [value]="busqueda()"
+          (ionInput)="cambiarBusqueda($event.detail.value)" />
+      </div>
+      <ion-select label="Prioridad" label-placement="stacked" interface="popover"
+        [value]="prioridad()" (ionChange)="cambiarPrioridad($event.detail.value)">
+        <ion-select-option value="ALL">Todas</ion-select-option>
+        <ion-select-option value="CRITICAL">Crítica</ion-select-option>
+        <ion-select-option value="STANDARD">Estándar</ion-select-option>
+        <ion-select-option value="LOW">Baja</ion-select-option>
+      </ion-select>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="panel">
+    <header class="introduccion">
+      <img class="introduccion-imagen" src="assets/almacen-panoramico.png"
+        alt="Vista panorámica de un almacén con estanterías, paquetes y cinta transportadora" />
+      <div class="introduccion-contenido">
+        <p class="etiqueta">PANEL OPERATIVO</p>
+        <h1>Control de paquetes</h1>
+        <p>Consulta los envíos y registra el resultado de su revisión.</p>
+      </div>
+    </header>
+
+    <section class="resumen" aria-label="Resumen de paquetes">
+      <div class="estadistica">
+        <div class="estadistica-cabecera">
+          <span>Total de paquetes</span>
+          <span class="estadistica-icono"><ion-icon name="cube-outline" aria-hidden="true" /></span>
+        </div>
+        <strong>{{ paquetes().length }}</strong>
+      </div>
+      <div class="estadistica transito">
+        <div class="estadistica-cabecera">
+          <span>En tránsito</span>
+          <span class="estadistica-icono"><ion-icon name="time-outline" aria-hidden="true" /></span>
+        </div>
+        <strong>{{ pendientes() }}</strong>
+      </div>
+      <div class="estadistica inspeccionado">
+        <div class="estadistica-cabecera">
+          <span>Inspeccionados</span>
+          <span class="estadistica-icono"><ion-icon name="checkmark-circle-outline" aria-hidden="true" /></span>
+        </div>
+        <strong>{{ inspeccionados() }}</strong>
+      </div>
+      <div class="estadistica rechazado">
+        <div class="estadistica-cabecera">
+          <span>Rechazados</span>
+          <span class="estadistica-icono"><ion-icon name="close-circle-outline" aria-hidden="true" /></span>
+        </div>
+        <strong>{{ rechazados() }}</strong>
+      </div>
+    </section>
+
+    <div class="progreso-revision">
+      <div class="progreso-cabecera">
+        <label for="progreso-paquetes">Paquetes revisados</label>
+        <strong aria-hidden="true">{{ progresoRevision() }} %</strong>
+      </div>
+      <progress id="progreso-paquetes" [value]="progresoRevision()" [max]="100"></progress>
+    </div>
+
+    <div class="contenido-principal">
+      <section class="listado" aria-labelledby="titulo-listado">
+        <div class="listado-cabecera">
+          <div>
+            <p class="etiqueta">ENVÍOS REGISTRADOS</p>
+            <h2 id="titulo-listado">Paquetes del almacén</h2>
+          </div>
+          <span class="resultado" role="status">{{ paquetesFiltrados().length }} resultados</span>
+        </div>
+
+        <p class="aviso" role="status" aria-live="polite">{{ mensaje() }}</p>
+
+        <ion-list>
+          @for (paquete of paquetesFiltrados(); track paquete.id) {
+            <ion-item-sliding>
+              <ion-item lines="none">
+                <app-package-card [paquete]="paquete" (statusChange)="cambiarEstado($event)" />
+              </ion-item>
+            </ion-item-sliding>
+          } @empty {
+            <div class="vacio">
+              <h3>No hay paquetes que coincidan</h3>
+              <p>Prueba con otro código o cambia el filtro de prioridad.</p>
+            </div>
+          }
+        </ion-list>
+      </section>
+
+      <section class="ubicacion" aria-labelledby="titulo-ubicacion">
+        <p class="etiqueta">BASE DE REFERENCIA</p>
+        <h2 id="titulo-ubicacion">Mapa de España</h2>
+        <p class="ubicacion-descripcion">Base de LogiTrack Express en Madrid y destinos de los paquetes.</p>
+
+        <figure class="mapa">
+          <div class="mapa-espana" aria-hidden="true">
+            <span class="mapa-peninsula"></span>
+            <span class="mapa-baleares"></span>
+            <span class="mapa-canarias"></span>
+            <span class="mapa-base">
+              Madrid <span class="mapa-punto mapa-punto-empresa"></span>
+            </span>
+            @for (ciudad of ciudadesEnMapa(); track ciudad.nombre) {
+              <span class="mapa-destino" [class.mapa-destino-oeste]="ciudad.nombre === 'Sevilla'"
+                [style.left.%]="ciudad.x" [style.top.%]="ciudad.y">
+                <span class="mapa-punto mapa-punto-destino"></span>
+                @if (ciudad.nombre !== 'Madrid') {
+                  <span class="mapa-ciudad">{{ ciudad.nombre }}</span>
+                }
+              </span>
+            }
+          </div>
+          <figcaption>
+            <span><span class="mapa-punto mapa-punto-empresa" aria-hidden="true"></span> Base en Madrid</span>
+            <span><span class="mapa-punto mapa-punto-destino" aria-hidden="true"></span> Destino previsto</span>
+          </figcaption>
+        </figure>
+
+        <ion-button class="boton-ubicacion" type="button" expand="block"
+          href="https://www.google.com/maps?q=Madrid%2C%20Espa%C3%B1a"
+          target="_blank" rel="noopener noreferrer"
+          aria-label="Ver Madrid en Google Maps, se abre en una pestaña nueva">
+          Ver ubicación
+        </ion-button>
+
+        <div class="destinos">
+          <h3>Destinos previstos</h3>
+          <p>Horas simuladas. Los paquetes rechazados no aparecen aquí.</p>
+          <ul>
+            @for (paquete of destinosVisibles(); track paquete.id) {
+              <li>
+                <span class="destino-nombre"><strong>{{ paquete.destinationHub }}</strong><small>{{ paquete.trackingCode }}</small></span>
+                <span class="destino-plazo">{{ paquete.estimatedDeliveryHours }} h</span>
+              </li>
+            } @empty {
+              <li>No hay destinos previstos con los filtros actuales.</li>
+            }
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+</ion-content>

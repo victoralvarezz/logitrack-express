@@ -1,0 +1,40 @@
+$azul: #102d49;
+$borde: #d9e2eb;
+
+.tarjeta { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 310px; padding: 21px; border-left: 5px solid #37658c; background: #ffffff; color: #263c52; }
+.tarjeta.inspected { border-left-color: #26734b; }
+.tarjeta.rejected { border-left-color: #a83e32; }
+.tarjeta-cabecera { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.dato-etiqueta { color: #53677b; font-size: .7rem; font-weight: 700; letter-spacing: .08em; }
+h3 { margin: 5px 0 0; color: $azul; font-size: 1.25rem; letter-spacing: .01em; }
+.prioridad { flex-shrink: 0; padding: 5px 10px; border: 1px solid #bcd2e3; border-radius: 20px; background: #e8f0f7; color: #173e63; font-size: .8rem; font-weight: 700; }
+.prioridad.critica { border-color: #e8beb5; background: #fae9e5; color: #822a1b; }
+.prioridad.baja { border-color: #d2dce5; background: #f1f4f7; color: #3e556b; }
+.datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 20px 0; padding: 16px; border: 1px solid #e1e9f0; border-radius: 9px; background: #f5f8fb; }
+.datos div { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.datos div:first-child { grid-column: 1 / -1; padding-bottom: 10px; border-bottom: 1px solid $borde; }
+dt { color: #53677b; }
+dd { margin: 0; color: $azul; font-weight: 700; }
+.estado-fila { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
+.estado { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 6px; background: #e8f0f7; color: #173e63; font-size: .82rem; font-weight: 700; white-space: nowrap; }
+.estado-punto { width: 7px; height: 7px; border-radius: 50%; background: #37658c; }
+.estado.inspected { background: #e5f2e9; color: #1d6943; }
+.estado.inspected .estado-punto { background: #26734b; }
+.estado.rejected { background: #f9e9e6; color: #923126; }
+.estado.rejected .estado-punto { background: #a83e32; }
+.acciones { display: flex; gap: 9px; margin-top: 18px; padding-top: 17px; border-top: 1px solid $borde; }
+.acciones ion-button { flex: 1; min-height: 44px; margin: 0; font-weight: 700; --background: #15548a; --color: #ffffff; --border-radius: 7px; }
+.acciones ion-button[color='danger'] { --background: transparent; --color: #923126; --border-color: #a83e32; }
+.acciones ion-button::part(native):focus-visible { outline: 3px solid #176ec2; outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .tarjeta { min-height: 0; padding: 17px; }
+  h3 { font-size: 1.1rem; }
+}
+
+@media (max-width: 380px) {
+  .tarjeta-cabecera, .estado-fila { align-items: start; flex-direction: column; }
+  .datos { grid-template-columns: 1fr; }
+  .datos div:first-child { grid-column: 1; }
+  .acciones { flex-direction: column; }
+}

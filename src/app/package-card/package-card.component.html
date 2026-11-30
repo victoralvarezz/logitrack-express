@@ -1,0 +1,45 @@
+<article class="tarjeta" [ngClass]="paquete.status.toLowerCase()"
+  [attr.aria-label]="'Paquete ' + paquete.trackingCode">
+  <div class="tarjeta-cabecera">
+    <div>
+      <span class="dato-etiqueta">CÓDIGO DE SEGUIMIENTO</span>
+      <h3>{{ paquete.trackingCode }}</h3>
+    </div>
+    <span class="prioridad" [class.critica]="paquete.priority === 'CRITICAL'"
+      [class.baja]="paquete.priority === 'LOW'">
+      @if (paquete.priority === 'CRITICAL') { Crítica }
+      @if (paquete.priority === 'STANDARD') { Estándar }
+      @if (paquete.priority === 'LOW') { Baja }
+    </span>
+  </div>
+
+  <dl class="datos">
+    <div><dt>Centro de destino</dt><dd>{{ paquete.destinationHub }}</dd></div>
+    <div><dt>Peso</dt><dd>{{ paquete.weightKg }} kg</dd></div>
+    <div><dt>Plazo orientativo (simulado)</dt><dd>{{ paquete.estimatedDeliveryHours }} h</dd></div>
+  </dl>
+
+  <div class="estado-fila">
+    <span class="dato-etiqueta">ESTADO ACTUAL</span>
+    <span class="estado" [ngClass]="paquete.status.toLowerCase()">
+      <span class="estado-punto" aria-hidden="true"></span>
+      @if (paquete.status === 'IN_TRANSIT') { En tránsito }
+      @if (paquete.status === 'INSPECTED') { Inspeccionado }
+      @if (paquete.status === 'REJECTED') { Rechazado }
+    </span>
+  </div>
+
+  @if (paquete.status === 'IN_TRANSIT') {
+    <div class="acciones">
+      <ion-button type="button" [attr.aria-label]="'Inspeccionar paquete ' + paquete.trackingCode"
+        (click)="statusChange.emit({ id: paquete.id, newStatus: 'INSPECTED' })">
+        <ion-icon slot="start" name="checkmark-circle-outline" aria-hidden="true" />Inspeccionar
+      </ion-button>
+      <ion-button type="button" fill="outline" color="danger"
+        [attr.aria-label]="'Rechazar paquete ' + paquete.trackingCode"
+        (click)="statusChange.emit({ id: paquete.id, newStatus: 'REJECTED' })">
+        <ion-icon slot="start" name="close-circle-outline" aria-hidden="true" />Rechazar
+      </ion-button>
+    </div>
+  }
+</article>

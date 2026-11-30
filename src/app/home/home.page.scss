@@ -1,0 +1,217 @@
+$azul: #102d49;
+$texto: #263c52;
+$gris: #617285;
+$borde: #d9e2eb;
+$fondo: #f3f6f9;
+$ancho-panel: 1600px;
+
+.cabecera-marca {
+  --background: #{$azul};
+  --color: #ffffff;
+  --min-height: 76px;
+}
+
+.cabecera-marca ion-title { padding-left: 30px; font-size: 1.2rem; }
+.marca-simbolo { display: inline-block; width: 46px; height: 46px; margin-right: 12px; vertical-align: middle; }
+.marca-nombre { vertical-align: middle; font-weight: 700; letter-spacing: .01em; }
+.marca-nombre strong { color: #c9e0f2; }
+.cabecera-area { margin-right: 24px; color: #d1e0ed; font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
+
+.cabecera-filtros { --background: #ffffff; --min-height: 98px; border-bottom: 1px solid $borde; }
+.barra-filtros { display: flex; align-items: end; gap: 18px; max-width: $ancho-panel; margin: 0 auto; padding: 12px 30px; }
+.campo-busqueda { flex: 1; min-width: 0; }
+.titulo-filtro { display: block; margin: 0 0 5px 4px; color: $texto; font-size: .72rem; font-weight: 700; letter-spacing: .08em; }
+ion-searchbar { width: 100%; padding: 0; --background: #{$fondo}; --color: #{$azul}; --placeholder-color: #4b6074; --box-shadow: none; }
+ion-select { width: 210px; min-height: 48px; padding: 5px 14px; border: 1px solid #aab9c8; border-radius: 9px; background: $fondo; color: $azul; font-weight: 600; }
+ion-select::part(icon) { color: $azul; }
+ion-select:focus-visible { outline: 3px solid #176ec2; outline-offset: 2px; }
+
+ion-content { --background: #{$fondo}; }
+.panel { max-width: $ancho-panel; margin: 0 auto; padding: 26px 30px 56px; color: $texto; }
+.introduccion { position: relative; display: flex; align-items: center; min-height: 250px; margin-bottom: 22px; overflow: hidden; border-radius: 14px; background: $azul; box-shadow: 0 8px 22px rgba(16, 45, 73, .14); }
+.introduccion-imagen { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.introduccion-contenido { position: relative; max-width: 510px; margin: 20px; padding: 25px 28px; border-radius: 10px; background: rgba(16, 45, 73, .94); color: #ffffff; }
+.introduccion .etiqueta { color: #c9e0f2; }
+.introduccion h1 { margin: 5px 0 7px; color: #ffffff; font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.introduccion p:last-child { margin: 0; color: #e4edf5; }
+.etiqueta { margin: 0; color: #315d86; font-size: .75rem; font-weight: 700; letter-spacing: .1em; }
+
+.resumen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+.estadistica { min-width: 0; min-height: 155px; padding: 23px 24px; border: 1px solid #cbdce9; border-top: 5px solid #356b97; border-radius: 12px; background: #eef5fb; box-shadow: 0 6px 18px rgba(16, 45, 73, .09); }
+.estadistica-cabecera { display: flex; align-items: start; justify-content: space-between; gap: 8px; color: #42576b; font-size: .9rem; font-weight: 600; }
+.estadistica-icono { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 46px; height: 46px; border-radius: 10px; background: #e8f0f7; color: #204f77; font-size: 1.55rem; }
+.estadistica strong { display: block; margin-top: 11px; color: $azul; font-size: 2.6rem; line-height: 1.1; }
+.estadistica.transito { border-top-color: #9a6319; background: #fff7e9; }
+.transito .estadistica-icono { background: #faf0df; color: #80500e; }
+.estadistica.inspeccionado { border-top-color: #26734b; background: #edf7f0; }
+.inspeccionado .estadistica-icono { background: #e5f2e9; color: #1d6943; }
+.estadistica.rechazado { border-top-color: #a83e32; background: #fdf0ed; }
+.rechazado .estadistica-icono { background: #f9e9e6; color: #923126; }
+
+.progreso-revision { margin-bottom: 24px; padding: 16px 20px; border: 1px solid $borde; border-radius: 12px; background: #ffffff; }
+.progreso-cabecera { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: $azul; font-weight: 700; }
+.progreso-revision progress { display: block; width: 100%; height: 12px; accent-color: #15548a; }
+
+.contenido-principal { display: grid; grid-template-columns: minmax(0, 1fr) clamp(390px, 33%, 500px); align-items: start; gap: 24px; }
+.listado, .ubicacion { min-width: 0; padding: 24px; border: 1px solid $borde; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 16px rgba(16, 45, 73, .05); }
+.listado-cabecera { display: flex; align-items: end; justify-content: space-between; gap: 15px; padding-bottom: 17px; border-bottom: 1px solid $borde; }
+h2 { margin: 5px 0 0; color: $azul; font-size: 1.5rem; }
+.resultado { flex-shrink: 0; padding: 7px 11px; border-radius: 6px; background: #e8f0f7; color: #173e63; font-size: .9rem; font-weight: 700; }
+.aviso { min-height: 1.4em; margin: 12px 0; color: #22543d; font-weight: 600; }
+ion-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 0; background: transparent; }
+ion-item-sliding { min-width: 0; border: 1px solid $borde; border-radius: 11px; background: #ffffff; box-shadow: 0 2px 8px #102d490d; }
+ion-item-sliding:focus-within { box-shadow: 0 5px 16px rgba(16, 45, 73, .18); }
+
+@media (hover: hover) {
+  ion-item-sliding:hover { box-shadow: 0 5px 16px rgba(16, 45, 73, .18); }
+}
+
+ion-item { height: 100%; --padding-start: 0; --inner-padding-end: 0; --background: #ffffff; }
+app-package-card { display: block; width: 100%; height: 100%; }
+.vacio { grid-column: 1 / -1; padding: 35px 20px; border: 1px dashed #90a4b6; border-radius: 10px; background: $fondo; text-align: center; }
+.vacio h3 { margin: 0 0 6px; color: $azul; }
+.vacio p { margin: 0; color: $gris; }
+
+.ubicacion h2 { margin: 5px 0 9px; }
+.ubicacion-descripcion { margin: 0; color: #4b6074; line-height: 1.45; }
+.mapa { margin: 18px 0 12px; }
+.mapa-espana {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 5 / 4;
+  margin: 0 auto;
+  border: 1px solid $borde;
+  border-radius: 9px;
+  background: #e9f0f5;
+}
+
+.mapa-peninsula, .mapa-baleares, .mapa-canarias {
+  position: absolute;
+  inset: 0;
+  background: #b9cedd;
+}
+
+.mapa-peninsula {
+  clip-path: polygon(
+    10% 13%, 17% 9%, 21% 13%, 31% 13%, 43% 16%, 53% 15%, 62% 18%,
+    70% 21%, 78% 23%, 83% 22%, 91% 25%, 89% 32%, 85% 36%, 77% 41%,
+    74% 46%, 70% 52%, 72% 57%, 67% 62%, 64% 67%, 60% 69%, 57% 75%,
+    49% 77%, 42% 77%, 35% 80%, 31% 84%, 27% 79%, 24% 75%, 19% 73%,
+    20% 68%, 18% 65%, 21% 60%, 23% 54%, 21% 50%, 24% 45%, 25% 37%,
+    20% 35%, 20% 31%, 13% 32%, 12% 25%, 9% 21%
+  );
+}
+
+.mapa-baleares {
+  clip-path: polygon(79% 49%, 83% 45%, 87% 46%, 86% 50%, 82% 51%);
+}
+
+.mapa-canarias {
+  clip-path: polygon(9% 89%, 12% 87%, 16% 88%, 20% 85%, 22% 87%, 19% 91%, 13% 92%, 10% 93%);
+}
+
+.mapa-base {
+  position: absolute;
+  top: 44%;
+  left: 46%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transform: translate(calc(-100% + 7px), -50%);
+  color: $azul;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.mapa-punto {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+}
+
+.mapa-punto-empresa { background: #15548a; }
+.mapa-punto-destino { background: #a83e32; }
+.mapa-base .mapa-punto { width: 14px; height: 14px; }
+.mapa-destino { position: absolute; display: flex; transform: translate(-50%, -50%); }
+.mapa-ciudad {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 3px);
+  transform: translateY(-50%);
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: #f3f6f9;
+  color: $azul;
+  font-size: clamp(.6875rem, 1.1vw, .85rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mapa-destino-oeste .mapa-ciudad { right: calc(100% + 3px); left: auto; }
+.mapa figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin-top: 9px;
+  color: #53677b;
+  font-size: .8rem;
+  line-height: 1.4;
+}
+.mapa figcaption > span { display: inline-flex; align-items: center; gap: 4px; }
+.boton-ubicacion { min-height: 44px; margin: 12px 0 0; --background: #15548a; --color: #ffffff; --border-radius: 7px; }
+.boton-ubicacion::part(native):focus-visible { outline: 3px solid #176ec2; outline-offset: 2px; }
+.destinos { margin-top: 23px; padding-top: 20px; border-top: 1px solid $borde; }
+.destinos h3 { margin: 0 0 5px; color: $azul; font-size: 1.05rem; }
+.destinos p { margin: 0 0 10px; color: #53677b; font-size: .86rem; line-height: 1.4; }
+.destinos ul { margin: 0; padding: 0; list-style: none; }
+.destinos li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0; border-bottom: 1px solid $borde; color: $texto; }
+.destinos li:last-child { border-bottom: 0; }
+.destino-nombre { display: flex; flex-direction: column; gap: 3px; }
+.destino-nombre strong { color: $azul; }
+.destino-nombre small { color: #53677b; }
+.destino-plazo { flex-shrink: 0; padding: 6px 10px; border-radius: 7px; background: #e8f0f7; color: $azul; font-weight: 700; }
+
+@media (max-width: 1200px) {
+  ion-list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 1050px) {
+  .contenido-principal { grid-template-columns: 1fr; }
+  ion-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 850px) {
+  .resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  ion-list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .cabecera-marca { --min-height: 62px; }
+  .cabecera-marca ion-title { padding-left: 16px; font-size: 1rem; }
+  .marca-simbolo { width: 36px; height: 36px; margin-right: 8px; }
+  .cabecera-area { display: none; }
+  .barra-filtros { flex-direction: column; align-items: stretch; gap: 9px; padding: 12px 16px; }
+  .campo-busqueda, ion-select { width: 100%; }
+  .panel { padding: 18px 14px 36px; }
+  .contenido-principal, ion-list { gap: 14px; }
+  .progreso-revision { margin-bottom: 18px; padding: 14px; }
+  .introduccion { min-height: 260px; }
+  .introduccion-contenido { margin: 12px; padding: 19px; }
+  .resumen { gap: 10px; margin-bottom: 20px; }
+  .estadistica { min-height: 120px; padding: 14px; }
+  .estadistica-cabecera { font-size: .8rem; }
+  .estadistica strong { font-size: 1.7rem; }
+  .listado, .ubicacion { padding: 17px 14px; }
+  .listado-cabecera { align-items: start; flex-direction: column; }
+  h2 { font-size: 1.3rem; }
+}
+
+@media (max-width: 450px) {
+  .estadistica-cabecera { align-items: start; flex-direction: column-reverse; }
+  .estadistica-icono { width: 36px; height: 36px; font-size: 1.2rem; }
+  .estadistica { min-height: 155px; }
+}
